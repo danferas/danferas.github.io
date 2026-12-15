@@ -1,31 +1,48 @@
-const cards = document.querySelectorAll(".card");
 
-cards.forEach(card => {
+const menuToggle = document.querySelector("#menuToggle");
+const navLinks = document.querySelector("#navLinks");
 
-card.addEventListener("mousemove", e => {
+// Menu para celular
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
 
-const rect = card.getBoundingClientRect();
-
-const x = e.clientX - rect.left;
-const y = e.clientY - rect.top;
-
-const centerX = rect.width / 2;
-const centerY = rect.height / 2;
-
-const rotateX = (y - centerY) / 15;
-const rotateY = (centerX - x) / 15;
-
-card.style.transform =
-`perspective(1000px)
-rotateX(${rotateX}deg)
-rotateY(${rotateY}deg)
-scale(1.05)`;
-
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fechar menu" : "Abrir menu"
+    );
 });
 
-card.addEventListener("mouseleave", () => {
+// Fechar menu ao selecionar uma seção
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+    });
+});
 
-card.style.transform =
-"perspective(1000px) rotateX(0) rotateY(0)";
+// Animação de entrada das seções
+const elements = document.querySelectorAll(
+    ".section-heading, .about-grid, .about-bottom, " +
+    ".skills-intro, .skill-card, .timeline-item, " +
+    ".certifications, .projects-heading, .project-card, " +
+    ".projects-more, .contact-inner"
+);
+
+elements.forEach(element => {
+    element.classList.add("reveal");
 });
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
 });
+
+elements.forEach(element => observer.observe(element));
