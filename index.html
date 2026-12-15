@@ -4,205 +4,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Portfólio de Daniela Carvalho — Análise de Dados.">
     <title>Daniela Carvalho | Data Analytics</title>
 
-    <meta name="description" content="Portfólio de Daniela Carvalho, estudante de Análise de Dados.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar">
-            <a href="#inicio" class="logo">DC.</a>
+<header class="header">
+    <nav class="navbar">
+        <a class="logo" href="#inicio">DC<span>.</span></a>
 
-            <ul class="nav-links">
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#formacao">Formação</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
+        <div class="nav-links">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#formacao">Formação</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#contato" class="nav-contact">Contato <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+    </nav>
+</header>
 
-    <main>
+<main>
 
-        <!-- INÍCIO -->
-        <section id="inicio" class="hero">
-            <p class="eyebrow">PORTFÓLIO • DATA ANALYTICS</p>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="availability">
+                <span class="status-dot"></span>
+                EM FORMAÇÃO • ANÁLISE DE DADOS
+            </div>
 
-            <h1>Daniela Carvalho</h1>
+            <p class="hero-kicker">OLÁ, EU SOU DANIELA CARVALHO</p>
 
-            <h2>Estudante de Análise de Dados</h2>
+            <h1>
+                Transformando<br>
+                <span>dados em</span><br>
+                descobertas.
+            </h1>
 
             <p class="hero-description">
-                Transformando dados em informações que fazem a diferença.
+                Estudante de Análise de Dados, interessada em explorar
+                informações, identificar padrões e construir soluções
+                por meio dos dados.
             </p>
 
-            <a href="#sobre" class="main-button">Conheça meu trabalho</a>
-        </section>
-
-        <!-- SOBRE -->
-        <section id="sobre" class="section">
-            <p class="section-label">01 — SOBRE MIM</p>
-
-            <h2>Um pouco sobre minha trajetória</h2>
-
-            <p>
-                Minha trajetória na tecnologia começou pelo desenvolvimento
-                Back-End. Durante meus estudos, o contato com programação e
-                bancos de dados despertou meu interesse pela Análise de Dados.
-            </p>
-
-            <p>
-                Atualmente, estou em formação no Bootcamp de Análise de Dados
-                da Generation Brasil, desenvolvendo conhecimentos em Python,
-                SQL, análise exploratória e visualização de dados.
-            </p>
-
-            <p>
-                Gosto de explorar dados, identificar padrões e transformar
-                informações em respostas que possam apoiar decisões.
-            </p>
-        </section>
-
-        <!-- HABILIDADES -->
-        <section id="habilidades" class="section">
-            <p class="section-label">02 — HABILIDADES</p>
-
-            <h2>Ferramentas e conhecimentos</h2>
-
-            <p class="section-intro">
-                Tecnologias e ferramentas que fazem parte da minha jornada
-                de aprendizado.
-            </p>
-
-            <div class="skills-grid">
-
-                <div class="skill-card">
-                    <h3>Python</h3>
-                    <p>Manipulação e análise de dados</p>
-                </div>
-
-                <div class="skill-card">
-                    <h3>SQL</h3>
-                    <p>Consultas e bancos de dados relacionais</p>
-                </div>
-
-                <div class="skill-card">
-                    <h3>Power BI</h3>
-                    <p>Visualização e dashboards</p>
-                </div>
-
-                <div class="skill-card">
-                    <h3>Excel</h3>
-                    <p>Organização e análise de dados</p>
-                </div>
-
-                <div class="skill-card">
-                    <h3>Git e GitHub</h3>
-                    <p>Versionamento e projetos</p>
-                </div>
-
-                <div class="skill-card">
-                    <h3>Google Colab</h3>
-                    <p>Desenvolvimento de notebooks</p>
-                </div>
-
-                <div class="skill-card">
-                    <h3>PostgreSQL</h3>
-                    <p>Banco de dados</p>
-                </div>
-
-                <div class="skill-card">
-                    <h3>JavaScript e Node.js</h3>
-                    <p>Fundamentos de desenvolvimento Back-End</p>
-                </div>
-
+            <div class="hero-buttons">
+                <a href="#projetos" class="button-primary">
+                    Explorar portfólio <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#sobre" class="button-secondary">Conheça minha trajetória</a>
             </div>
-        </section>
 
-        <!-- FORMAÇÃO -->
-        <section id="formacao" class="section">
-            <p class="section-label">03 — FORMAÇÃO</p>
+            <div class="hero-social">
+                <a href="https://github.com/danferas" target="_blank" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/danielac-dos-santos/" target="_blank" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
 
-            <h2>Aprendizado e desenvolvimento</h2>
+        <div class="hero-visual">
+            <div class="visual-topline">
+                <span>DATA EXPLORATION</span>
+                <span>01 / 05</span>
+            </div>
 
-            <div class="timeline">
+            <div class="data-art">
+                <div class="art-circle circle-one"></div>
+                <div class="art-circle circle-two"></div>
 
-                <div class="timeline-item">
-                    <span>2026 — 2027</span>
+                <div class="art-center">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <span>INSIGHT</span>
+                </div>
+
+                <div class="data-point point-one"><span></span> SQL</div>
+                <div class="data-point point-two"><span></span> PYTHON</div>
+                <div class="data-point point-three"><span></span> ANALYSIS</div>
+                <div class="data-point point-four"><span></span> DATA</div>
+
+                <svg class="connection-lines" viewBox="0 0 500 430">
+                    <path d="M250 215 L105 95 M250 215 L390 95 M250 215 L95 340 M250 215 L405 340" />
+                    <circle cx="105" cy="95" r="4"/>
+                    <circle cx="390" cy="95" r="4"/>
+                    <circle cx="95" cy="340" r="4"/>
+                    <circle cx="405" cy="340" r="4"/>
+                </svg>
+            </div>
+
+            <div class="visual-bottomline">
+                <span>OBSERVE.</span>
+                <span>ANALYSE.</span>
+                <span>DISCOVER.</span>
+            </div>
+        </div>
+
+        <div class="hero-index">01 — PORTFOLIO</div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about section" id="sobre">
+        <div class="section-heading">
+            <span class="section-number">01 / SOBRE MIM</span>
+            <span class="heading-line"></span>
+            <span class="section-note">MINHA TRAJETÓRIA</span>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-title">
+                <p class="small-label">CURIOSIDADE QUE VIRA CONHECIMENTO</p>
+                <h2>Por trás de cada dado, existe uma <em>descoberta.</em></h2>
+                <div class="about-decoration">DC.</div>
+            </div>
+
+            <div class="about-text">
+                <p>
+                    Minha trajetória na tecnologia começou pelo desenvolvimento
+                    Back-End. Durante meus estudos, o contato com programação
+                    e bancos de dados despertou meu interesse pela Análise de Dados.
+                </p>
+
+                <p>
+                    Atualmente, estou em formação no Bootcamp de Análise de Dados
+                    da Generation Brasil, desenvolvendo conhecimentos em Python,
+                    SQL, análise exploratória e visualização de dados.
+                </p>
+
+                <p>
+                    Gosto de investigar informações, encontrar padrões e
+                    transformar dados em conhecimento que possa apoiar decisões.
+                </p>
+
+                <a href="#habilidades" class="text-link">
+                    Conheça minhas habilidades <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="skills section" id="habilidades">
+        <div class="section-heading">
+            <span class="section-number">02 / HABILIDADES</span>
+            <span class="heading-line"></span>
+            <span class="section-note">FERRAMENTAS E TECNOLOGIAS</span>
+        </div>
+
+        <div class="skills-intro">
+            <h2>Ferramentas que fazem parte<br>da minha jornada.</h2>
+            <p>Conhecimentos desenvolvidos durante meus estudos e atividades práticas.</p>
+        </div>
+
+        <div class="technology-grid">
+            <div class="technology">
+                <i class="devicon-python-plain colored"></i>
+                <span>Python</span>
+                <small>Análise de dados</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-mysql-original"></i>
+                <span>SQL / MySQL</span>
+                <small>Banco de dados</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-postgresql-plain colored"></i>
+                <span>PostgreSQL</span>
+                <small>Banco de dados</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-pandas-plain colored"></i>
+                <span>Pandas</span>
+                <small>Manipulação de dados</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-git-plain colored"></i>
+                <span>Git</span>
+                <small>Versionamento</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-github-original"></i>
+                <span>GitHub</span>
+                <small>Projetos e repositórios</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-jupyter-plain colored"></i>
+                <span>Jupyter</span>
+                <small>Notebooks</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-vscode-plain colored"></i>
+                <span>VS Code</span>
+                <small>Desenvolvimento</small>
+            </div>
+
+            <div class="technology">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Power BI</span>
+                <small>Dashboards</small>
+            </div>
+
+            <div class="technology">
+                <i class="fa-solid fa-file-excel"></i>
+                <span>Excel</span>
+                <small>Análise e relatórios</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-javascript-plain colored"></i>
+                <span>JavaScript</span>
+                <small>Fundamentos</small>
+            </div>
+
+            <div class="technology">
+                <i class="devicon-nodejs-plain colored"></i>
+                <span>Node.js</span>
+                <small>Fundamentos Back-End</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMAÇÃO -->
+    <section class="education section" id="formacao">
+        <div class="section-heading">
+            <span class="section-number">03 / FORMAÇÃO</span>
+            <span class="heading-line"></span>
+            <span class="section-note">APRENDIZADO CONTÍNUO</span>
+        </div>
+
+        <h2>Construindo conhecimento,<br><em>um passo de cada vez.</em></h2>
+
+        <div class="education-list">
+            <article class="education-item">
+                <span class="education-date">2026 — 2027</span>
+                <div>
+                    <span class="education-type">EM ANDAMENTO</span>
                     <h3>Bootcamp de Análise de Dados</h3>
                     <p>Generation Brasil</p>
-                    <p>Em andamento</p>
+                    <small>Python • SQL • Estatística • Visualização de dados</small>
                 </div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </article>
 
-                <div class="timeline-item">
-                    <span>2023</span>
+            <article class="education-item">
+                <span class="education-date">2023</span>
+                <div>
+                    <span class="education-type">CONCLUÍDO</span>
                     <h3>Bootcamp de Desenvolvimento Back-End</h3>
                     <p>iFood / Cubos Academy</p>
-                    <p>Concluído</p>
+                    <small>Programação • Banco de dados • Desenvolvimento</small>
                 </div>
+                <i class="fa-solid fa-check"></i>
+            </article>
+        </div>
 
+        <div class="certifications">
+            <h3>Certificações complementares</h3>
+            <div class="certification-tags">
+                <span><i class="fa-solid fa-certificate"></i> Fundamentos de Python — Santander Open Academy</span>
+                <span><i class="fa-solid fa-shield-halved"></i> Fundamentos de Segurança Cibernética — IBM / Santander Open Academy</span>
             </div>
+        </div>
+    </section>
 
-            <h3 class="subheading">Certificações</h3>
+    <!-- PROJETOS -->
+    <section class="projects section" id="projetos">
+        <div class="section-heading">
+            <span class="section-number">04 / PROJETOS</span>
+            <span class="heading-line"></span>
+            <span class="section-note">EXPLORAÇÃO NA PRÁTICA</span>
+        </div>
 
-            <ul class="certification-list">
-                <li>Fundamentos de Python — Santander Open Academy</li>
-                <li>Fundamentos de Segurança Cibernética — IBM / Santander Open Academy</li>
-            </ul>
-        </section>
-
-        <!-- PROJETOS -->
-        <section id="projetos" class="section">
-            <p class="section-label">04 — PROJETOS</p>
-
-            <h2>Projetos em desenvolvimento</h2>
-
-            <p>
-                Esta seção será atualizada com projetos práticos de análise
-                de dados, consultas SQL, visualizações e dashboards.
-            </p>
-
-            <p class="coming-soon">Novos projetos em breve.</p>
-        </section>
-
-        <!-- CONTATO -->
-        <section id="contato" class="section contact-section">
-            <p class="section-label">05 — CONTATO</p>
-
-            <h2>Vamos nos conectar?</h2>
-
-            <p>
-                Estou aberta a oportunidades de estágio e posições
-                iniciais na área de Análise de Dados.
-            </p>
-
-            <div class="contact-links">
-                <a href="https://github.com/danferas" target="_blank">
-                    GitHub
-                </a>
-
-                <a href="https://linkedin.com/in/danielac-dos-santos/"
-                   target="_blank">
-                    LinkedIn
-                </a>
+        <div class="projects-heading">
+            <div>
+                <h2>Dados que contam<br><em>histórias.</em></h2>
+                <p>Um espaço dedicado a experimentos, análises e soluções desenvolvidas na prática.</p>
             </div>
-        </section>
+            <span class="project-counter">PORTFÓLIO<br>EM CONSTRUÇÃO</span>
+        </div>
 
-    </main>
+        <div class="project-placeholder">
+            <div class="placeholder-icon">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <span>PRÓXIMO CAPÍTULO</span>
+            <h3>Novas análises estão a caminho.</h3>
+            <p>Em breve, projetos com Python, SQL, Power BI e outras ferramentas.</p>
+        </div>
+    </section>
 
-    <footer>
-        <p>Daniela Carvalho | Data Analytics</p>
-        <p>© 2026 — Desenvolvido por Daniela Carvalho.</p>
-    </footer>
+    <!-- CONTATO -->
+    <section class="contact section" id="contato">
+        <div class="contact-decoration">LET'S CONNECT</div>
 
-    <script src="script.js"></script>
+        <span class="section-number">05 / CONTATO</span>
+        <h2>Vamos transformar<br><em>ideias em dados?</em></h2>
+        <p>Estou aberta a oportunidades de estágio e posições iniciais em Análise de Dados.</p>
 
+        <div class="contact-buttons">
+            <a href="https://linkedin.com/in/danielac-dos-santos/" target="_blank">
+                <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+            </a>
+            <a href="https://github.com/danferas" target="_blank">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <a class="footer-logo" href="#inicio">DC.</a>
+    <p>Daniela Carvalho | Data Analytics</p>
+    <p>© 2026 • Desenvolvido com dedicação.</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
-
