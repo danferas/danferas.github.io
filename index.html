@@ -1,490 +1,432 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101012">
 
-<title>Daniela Carvalho | Data Command Center</title>
+    <title>Daniela Carvalho | Análise de Dados</title>
+    <meta name="description" content="Portfólio de Daniela Carvalho, estudante de Análise de Dados. Projetos em SQL, Python, Power BI e visualização de dados.">
 
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Space Grotesk',sans-serif;
-}
-
-body{
-background:#050816;
-color:white;
-overflow-x:hidden;
-}
-
-/* fundo */
-
-body::before{
-content:'';
-
-position:fixed;
-inset:0;
-
-background:
-radial-gradient(circle at 10% 20%, #ff00aa55 0%, transparent 25%),
-radial-gradient(circle at 90% 20%, #00ffff55 0%, transparent 30%),
-radial-gradient(circle at 50% 80%, #7c3aed55 0%, transparent 35%);
-
-z-index:-2;
-}
-
-.grid{
-position:fixed;
-inset:0;
-
-background:
-linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
-linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-
-background-size:40px 40px;
-
-z-index:-1;
-}
-
-/* HERO */
-
-.hero{
-min-height:100vh;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-padding:60px;
-}
-
-.hero-content{
-text-align:center;
-max-width:1000px;
-}
-
-.badge{
-
-display:inline-block;
-
-padding:10px 18px;
-
-border:1px solid rgba(255,255,255,.15);
-
-background:rgba(255,255,255,.05);
-
-backdrop-filter: blur(20px);
-
-border-radius:50px;
-
-margin-bottom:30px;
-
-color:#00ffff;
-}
-
-h1{
-
-font-size:clamp(5rem,15vw,9rem);
-
-line-height:.9;
-
-background:linear-gradient(
-90deg,
-#00ffff,
-#ff00ff,
-#7c3aed,
-#00ffff
-);
-
-background-size:300%;
-
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-
-animation:gradient 8s linear infinite;
-}
-
-.hero p{
-
-margin:30px auto;
-
-max-width:700px;
-
-font-size:1.2rem;
-
-opacity:.8;
-}
-
-.buttons{
-
-display:flex;
-gap:20px;
-
-justify-content:center;
-flex-wrap:wrap;
-
-margin-top:40px;
-}
-
-.btn{
-
-padding:16px 30px;
-
-border-radius:50px;
-
-text-decoration:none;
-font-weight:bold;
-}
-
-.primary{
-
-background:linear-gradient(
-90deg,
-#00ffff,
-#ff00ff
-);
-
-color:white;
-}
-
-.secondary{
-
-border:1px solid rgba(255,255,255,.15);
-
-color:white;
-}
-
-/* STATS */
-
-.stats{
-
-display:grid;
-
-grid-template-columns:
-repeat(auto-fit,minmax(220px,1fr));
-
-gap:25px;
-
-padding:0 10% 100px;
-}
-
-.card{
-
-background:
-rgba(255,255,255,.05);
-
-backdrop-filter:blur(20px);
-
-border:1px solid rgba(255,255,255,.1);
-
-padding:30px;
-
-border-radius:25px;
-
-transition:.4s;
-
-transform-style:preserve-3d;
-}
-
-.card:hover{
-transform:
-translateY(-10px)
-scale(1.03);
-}
-
-.card h3{
-
-font-size:3rem;
-
-color:#00ffff;
-}
-
-.card span{
-
-color:#aaa;
-}
-
-/* projects */
-
-.projects{
-
-padding:120px 10%;
-}
-
-.section-title{
-
-text-align:center;
-
-font-size:4rem;
-
-margin-bottom:60px;
-}
-
-.project-grid{
-
-display:grid;
-
-grid-template-columns:
-repeat(auto-fit,minmax(320px,1fr));
-
-gap:30px;
-}
-
-.project{
-
-position:relative;
-
-overflow:hidden;
-
-padding:35px;
-
-min-height:280px;
-
-border-radius:30px;
-
-background:
-rgba(255,255,255,.05);
-
-backdrop-filter:blur(30px);
-
-border:1px solid rgba(255,255,255,.1);
-
-transition:.4s;
-}
-
-.project:hover{
-
-transform:
-translateY(-10px);
-}
-
-.glow{
-
-position:absolute;
-
-width:250px;
-height:250px;
-
-border-radius:50%;
-
-background:
-linear-gradient(
-45deg,
-#00ffff,
-#ff00ff
-);
-
-filter:blur(100px);
-
-opacity:.4;
-
-top:-100px;
-left:-100px;
-}
-
-.project h2{
-
-position:relative;
-
-z-index:2;
-}
-
-.project p{
-
-position:relative;
-
-z-index:2;
-
-margin-top:20px;
-
-opacity:.8;
-}
-
-/* footer */
-
-footer{
-
-padding:80px 20px;
-
-text-align:center;
-}
-
-@keyframes gradient{
-
-0%{
-background-position:0%;
-}
-
-100%{
-background-position:300%;
-}
-
-}
-
-</style>
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="grid"></div>
+    <div class="noise"></div>
 
-<section class="hero">
+    <header class="header">
+        <nav class="navbar">
+            <a href="#inicio" class="logo">DC<span>.</span></a>
 
-<div class="hero-content">
+            <div class="nav-links" id="navLinks">
+                <a href="#sobre">Sobre</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#formacao">Formação</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato" class="nav-contact">Contato ↗</a>
+            </div>
 
-<div class="badge">
-🧠 DATA COMMAND CENTER
-</div>
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
 
-<h1>
-DANIELA.AI
-</h1>
+    <main>
 
-<p>
-Transformando dados em estratégias.
-Criando dashboards inteligentes, automações e análises capazes de gerar decisões reais.
-</p>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
 
-<div class="buttons">
+            <div class="hero-content">
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    EM FORMAÇÃO • ANÁLISE DE DADOS
+                </div>
 
-<a href="#projects" class="btn primary">
-Explorar Sistema
-</a>
+                <p class="hero-intro">Olá, eu sou a Daniela.</p>
 
-<a href="#" class="btn secondary">
-GitHub
-</a>
+                <h1>
+                    Dados que<br>
+                    contam <span>histórias.</span>
+                </h1>
 
-</div>
+                <p class="hero-description">
+                    Estudante de Análise de Dados, explorando números,
+                    descobrindo padrões e transformando informações
+                    em possibilidades.
+                </p>
 
-</div>
+                <div class="hero-actions">
+                    <a href="#projetos" class="button-primary">
+                        Explorar projetos <span>↗</span>
+                    </a>
+                    <a href="#sobre" class="button-secondary">
+                        Conheça minha trajetória
+                    </a>
+                </div>
 
-</section>
+                <div class="hero-footer">
+                    <span>SQL</span>
+                    <span>PYTHON</span>
+                    <span>POWER BI</span>
+                    <span>EXCEL</span>
+                </div>
+            </div>
 
-<section class="stats">
+            <div class="hero-visual">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
 
-<div class="card">
-<h3>34</h3>
-<span>Dashboards Criados</span>
-</div>
+                <div class="visual-center">
+                    <span class="visual-symbol">∑</span>
+                    <span class="visual-caption">DATA<br>ANALYTICS</span>
+                </div>
 
-<div class="card">
-<h3>1.2M</h3>
-<span>Registros Analisados</span>
-</div>
+                <div class="floating-tag tag-one">
+                    <span>01</span> ANALYZE
+                </div>
 
-<div class="card">
-<h3>98%</h3>
-<span>Automações</span>
-</div>
+                <div class="floating-tag tag-two">
+                    <span>02</span> DISCOVER
+                </div>
 
-<div class="card">
-<h3>SQL</h3>
-<span>Especialista</span>
-</div>
+                <div class="floating-tag tag-three">
+                    <span>03</span> TRANSFORM
+                </div>
 
-</section>
+                <div class="visual-coordinate">23°30' S — 46°38' W</div>
+            </div>
 
-<section id="projects" class="projects">
+            <div class="hero-index">PORTFÓLIO / 2026—27</div>
+        </section>
 
-<h1 class="section-title">
-Projetos Estratégicos
-</h1>
+        <!-- SOBRE -->
+        <section class="section about-section" id="sobre">
+            <div class="section-heading">
+                <span class="section-number">01 / SOBRE MIM</span>
+                <span class="heading-line"></span>
+            </div>
 
-<div class="project-grid">
+            <div class="about-grid">
+                <h2>
+                    Curiosidade<br>
+                    que vira <span>análise.</span>
+                </h2>
 
-<div class="project">
+                <div class="about-text">
+                    <p>
+                        Minha trajetória na tecnologia começou pelo
+                        desenvolvimento Back-End. Durante meus estudos,
+                        o contato com programação e bancos de dados
+                        despertou meu interesse pela Análise de Dados.
+                    </p>
 
-<div class="glow"></div>
+                    <p>
+                        Atualmente, estou em formação no Bootcamp de
+                        Análise de Dados da Generation Brasil, desenvolvendo
+                        conhecimentos em Python, SQL, análise exploratória
+                        e visualização de dados.
+                    </p>
 
-<h2>📊 BI Nexus</h2>
+                    <p>
+                        Gosto de explorar dados, identificar padrões e
+                        construir visualizações que ajudem a compreender
+                        informações e apoiar decisões.
+                    </p>
 
-<p>
-Dashboard executivo para análise de indicadores financeiros em tempo real.
-</p>
+                    <a href="https://github.com/danferas"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-link">
+                        Conheça meu GitHub ↗
+                    </a>
+                </div>
+            </div>
 
-</div>
+            <div class="about-bottom">
+                <div>
+                    <span class="about-highlight">01</span>
+                    <p>Explorar</p>
+                </div>
+                <div>
+                    <span class="about-highlight">02</span>
+                    <p>Investigar</p>
+                </div>
+                <div>
+                    <span class="about-highlight">03</span>
+                    <p>Visualizar</p>
+                </div>
+                <div>
+                    <span class="about-highlight">04</span>
+                    <p>Compartilhar</p>
+                </div>
+            </div>
+        </section>
 
-<div class="project">
+        <!-- HABILIDADES -->
+        <section class="section skills-section" id="habilidades">
+            <div class="section-heading">
+                <span class="section-number">02 / HABILIDADES</span>
+                <span class="heading-line"></span>
+            </div>
 
-<div class="glow"></div>
+            <div class="skills-intro">
+                <h2>Ferramentas para<br><span>transformar dados.</span></h2>
+                <p>
+                    Tecnologias e conhecimentos que venho desenvolvendo
+                    durante minha formação e meus projetos práticos.
+                </p>
+            </div>
 
-<h2>🤖 Churn Predictor</h2>
+            <div class="skills-grid">
 
-<p>
-Machine Learning para prever cancelamento de clientes.
-</p>
+                <article class="skill-card skill-featured">
+                    <span class="skill-index">01</span>
+                    <div class="skill-icon">⌘</div>
+                    <h3>SQL</h3>
+                    <p>Consultas, relacionamentos e bancos de dados relacionais.</p>
+                    <span class="skill-category">DATABASE</span>
+                </article>
 
-</div>
+                <article class="skill-card">
+                    <span class="skill-index">02</span>
+                    <div class="skill-icon">Py</div>
+                    <h3>Python</h3>
+                    <p>Manipulação de dados, pandas e análise exploratória.</p>
+                    <span class="skill-category">PROGRAMMING</span>
+                </article>
 
-<div class="project">
+                <article class="skill-card">
+                    <span class="skill-index">03</span>
+                    <div class="skill-icon">▥</div>
+                    <h3>Power BI</h3>
+                    <p>Visualização de informações e construção de dashboards.</p>
+                    <span class="skill-category">VISUALIZATION</span>
+                </article>
 
-<div class="glow"></div>
+                <article class="skill-card">
+                    <span class="skill-index">04</span>
+                    <div class="skill-icon">▦</div>
+                    <h3>Excel</h3>
+                    <p>Organização, análise e relatórios dinâmicos.</p>
+                    <span class="skill-category">SPREADSHEETS</span>
+                </article>
 
-<h2>🚀 Sales Vision</h2>
+                <article class="skill-card">
+                    <span class="skill-index">05</span>
+                    <div class="skill-icon">⌥</div>
+                    <h3>Git & GitHub</h3>
+                    <p>Versionamento e organização de projetos.</p>
+                    <span class="skill-category">VERSION CONTROL</span>
+                </article>
 
-<p>
-Painel de vendas com métricas e previsões estratégicas.
-</p>
+                <article class="skill-card">
+                    <span class="skill-index">06</span>
+                    <div class="skill-icon">◉</div>
+                    <h3>Google Colab</h3>
+                    <p>Desenvolvimento e execução de notebooks Python.</p>
+                    <span class="skill-category">ENVIRONMENT</span>
+                </article>
 
-</div>
+            </div>
+        </section>
 
-</div>
+        <!-- FORMAÇÃO -->
+        <section class="section education-section" id="formacao">
+            <div class="section-heading">
+                <span class="section-number">03 / FORMAÇÃO</span>
+                <span class="heading-line"></span>
+            </div>
 
-</section>
+            <h2>Uma trajetória<br>em <span>construção.</span></h2>
 
-<footer>
+            <div class="timeline">
 
-<h2>
-Conecte-se ao Sistema
-</h2>
+                <article class="timeline-item current">
+                    <div class="timeline-date">2026 — 2027</div>
+                    <div class="timeline-content">
+                        <span class="timeline-status">EM ANDAMENTO</span>
+                        <h3>Bootcamp de Análise de Dados</h3>
+                        <p>Generation Brasil</p>
+                        <span class="timeline-description">
+                            Python · SQL · Estatística · Visualização de dados
+                        </span>
+                    </div>
+                </article>
 
-<p>
-LinkedIn • GitHub • Power BI
-</p>
+                <article class="timeline-item">
+                    <div class="timeline-date">2026</div>
+                    <div class="timeline-content">
+                        <span class="timeline-status completed">CONCLUÍDO</span>
+                        <h3>Tecnologia para Todos</h3>
+                        <p>Escola da Nuvem</p>
+                    </div>
+                </article>
 
-</footer>
+                <article class="timeline-item">
+                    <div class="timeline-date">2023</div>
+                    <div class="timeline-content">
+                        <span class="timeline-status completed">CONCLUÍDO</span>
+                        <h3>Bootcamp de Desenvolvimento Back-End</h3>
+                        <p>iFood / Cubos Academy</p>
+                        <span class="timeline-description">
+                            Formação de 500 horas
+                        </span>
+                    </div>
+                </article>
 
-<script>
+            </div>
 
-document.querySelectorAll('.card').forEach(card=>{
+            <div class="certifications">
+                <span class="section-number">CERTIFICAÇÕES</span>
+                <div class="certification-item">
+                    <span>01</span>
+                    Fundamentos de Python — Santander Open Academy
+                </div>
+                <div class="certification-item">
+                    <span>02</span>
+                    Fundamentos de Segurança Cibernética — IBM / Santander
+                </div>
+            </div>
+        </section>
 
-card.addEventListener('mousemove',(e)=>{
+        <!-- PROJETOS -->
+        <section class="section projects-section" id="projetos">
+            <div class="section-heading">
+                <span class="section-number">04 / PROJETOS</span>
+                <span class="heading-line"></span>
+            </div>
 
-const rect=card.getBoundingClientRect();
+            <div class="projects-heading">
+                <h2>Ideias que saem<br><span>do papel.</span></h2>
+                <p>
+                    Projetos, experimentos e estudos desenvolvidos
+                    durante minha jornada em Análise de Dados.
+                </p>
+            </div>
 
-const x=e.clientX-rect.left;
-const y=e.clientY-rect.top;
+            <article class="project-card">
+                <div class="project-cover health-cover">
+                    <div class="project-cover-top">
+                        <span>PROJETO 001</span>
+                        <span>SQL / PYTHON / POWER BI</span>
+                    </div>
 
-const centerX=rect.width/2;
-const centerY=rect.height/2;
+                    <div class="health-dashboard">
+                        <div class="dashboard-label">REDE VIDAMAIS SAÚDE</div>
+                        <div class="dashboard-title">Painel de<br>atendimentos</div>
 
-const rotateY=(x-centerX)/15;
-const rotateX=(centerY-y)/15;
+                        <div class="dashboard-metrics">
+                            <div>
+                                <small>ATENDIMENTOS</small>
+                                <strong>42.000</strong>
+                            </div>
+                            <div>
+                                <small>TEMPO MÉDIO</small>
+                                <strong>63,4 min</strong>
+                            </div>
+                        </div>
 
-card.style.transform=
-`perspective(1000px)
-rotateX(${rotateX}deg)
-rotateY(${rotateY}deg)
-scale(1.04)`;
+                        <div class="dashboard-chart">
+                            <i style="height: 35%"></i>
+                            <i style="height: 55%"></i>
+                            <i style="height: 43%"></i>
+                            <i style="height: 75%"></i>
+                            <i style="height: 60%"></i>
+                            <i style="height: 92%"></i>
+                            <i style="height: 68%"></i>
+                        </div>
+                    </div>
+                    <div class="cover-decoration">DATA / 01</div>
+                </div>
 
-});
+                <div class="project-info">
+                    <div class="project-meta">
+                        <span>ANÁLISE DE DADOS</span>
+                        <span>01 — PROJETO</span>
+                    </div>
 
-card.addEventListener('mouseleave',()=>{
+                    <h3>Análise de atendimentos em saúde</h3>
 
-card.style.transform='perspective(1000px) rotateX(0) rotateY(0)';
-});
+                    <p>
+                        Projeto de análise de dados de uma unidade de saúde,
+                        explorando atendimentos, pacientes, profissionais
+                        e tempo de espera.
+                    </p>
 
-});
+                    <div class="project-tags">
+                        <span>SQL</span>
+                        <span>Python</span>
+                        <span>Power BI</span>
+                        <span>Excel</span>
+                    </div>
 
-</script>
+                    <a href="https://github.com/danferas/posto-de-saude"
+                       target="_blank" rel="noopener noreferrer"
+                       class="project-link">
+                        Ver projeto no GitHub <span>↗</span>
+                    </a>
+                </div>
+            </article>
 
+            <div class="projects-more">
+                <span>EM CONSTANTE EVOLUÇÃO</span>
+                <p>
+                    Novos projetos e estudos serão adicionados
+                    conforme minha jornada avança.
+                </p>
+                <a href="https://github.com/danferas"
+                   target="_blank" rel="noopener noreferrer">
+                    Acompanhar no GitHub ↗
+                </a>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="contact-section" id="contato">
+            <div class="contact-inner">
+                <span class="section-number">05 / CONTATO</span>
+
+                <p class="contact-overline">VAMOS CONVERSAR?</p>
+
+                <h2>O próximo passo<br>pode começar <span>aqui.</span></h2>
+
+                <p class="contact-description">
+                    Estou aberta a oportunidades de estágio e posições
+                    iniciais na área de Análise de Dados.
+                </p>
+
+                <div class="contact-actions">
+                    <a href="https://linkedin.com/in/danielac-dos-santos/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="button-primary">
+                        LinkedIn ↗
+                    </a>
+
+                    <a href="https://github.com/danferas"
+                       target="_blank" rel="noopener noreferrer"
+                       class="button-outline">
+                        GitHub ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="#inicio" class="logo">DC<span>.</span></a>
+        <p>Desenvolvido por Daniela Carvalho · 2026</p>
+        <a href="#inicio">VOLTAR AO TOPO ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
