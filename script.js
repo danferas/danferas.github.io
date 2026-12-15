@@ -1,24 +1,31 @@
+const cards = document.querySelectorAll(".card");
 
-// Destaca o link da seção que está sendo visualizada.
-const sections = document.querySelectorAll("main section");
-const navLinks = document.querySelectorAll(".nav-links a");
+cards.forEach(card => {
 
-window.addEventListener("scroll", () => {
-    let currentSection = "";
+card.addEventListener("mousemove", e => {
 
-    sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 120;
+const rect = card.getBoundingClientRect();
 
-        if (window.scrollY >= sectionTop) {
-            currentSection = section.getAttribute("id");
-        }
-    });
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
 
-    navLinks.forEach((link) => {
-        link.classList.remove("active");
+const centerX = rect.width / 2;
+const centerY = rect.height / 2;
 
-        if (link.getAttribute("href") === `#${currentSection}`) {
-            link.classList.add("active");
-        }
-    });
+const rotateX = (y - centerY) / 15;
+const rotateY = (centerX - x) / 15;
+
+card.style.transform =
+`perspective(1000px)
+rotateX(${rotateX}deg)
+rotateY(${rotateY}deg)
+scale(1.05)`;
+
+});
+
+card.addEventListener("mouseleave", () => {
+
+card.style.transform =
+"perspective(1000px) rotateX(0) rotateY(0)";
+});
 });
