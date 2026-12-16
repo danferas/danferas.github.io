@@ -1,6 +1,0 @@
-Coloque nesta pasta as imagens dos dashboards com estes nomes exatos:
-dashboard-posto.png
-dashboard-livros.png
-dashboard-turismo.png
-
-O site busca as imagens diretamente do repositório danferas/danferas.github.io, branch main.
