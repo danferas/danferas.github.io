@@ -1,57 +1,78 @@
 
-/* =====================================================
-   DANIELA CARVALHO — PORTFÓLIO
-   Interações, idiomas, galerias e animações
-   ===================================================== */
+/* =========================================
+   PORTFÓLIO — DANIELA CARVALHO
+   Interações, animações e idiomas
+========================================= */
 
 
-/* ---------- 1. EFEITO DE FUMAÇA DO MOUSE ---------- */
+/* =========================================
+   1. EFEITO DE FUMAÇA DO MOUSE
+========================================= */
 
-const glow = document.querySelector(".cursor-glow");
+const cursorGlow = document.querySelector(".cursor-glow");
 
-if (glow && window.matchMedia("(pointer: fine)").matches) {
+if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
 
-  let glowX = mouseX;
-  let glowY = mouseY;
+  let currentX = mouseX;
+  let currentY = mouseY;
 
-  window.addEventListener("pointermove", (event) => {
+  let animationRunning = true;
+
+  document.addEventListener("pointermove", (event) => {
     mouseX = event.clientX;
     mouseY = event.clientY;
+
+    if (!animationRunning) {
+      animationRunning = true;
+      requestAnimationFrame(animateGlow);
+    }
   });
 
   function animateGlow() {
-    // O valor menor deixa a fumaça mais suave e atrasada.
-    glowX += (mouseX - glowX) * 0.09;
-    glowY += (mouseY - glowY) * 0.09;
+    const speed = 0.28;
 
-    glow.style.left = `${glowX}px`;
-    glow.style.top = `${glowY}px`;
+    currentX += (mouseX - currentX) * speed;
+    currentY += (mouseY - currentY) * speed;
 
-    requestAnimationFrame(animateGlow);
+    cursorGlow.style.left = `${currentX}px`;
+    cursorGlow.style.top = `${currentY}px`;
+
+    const distance = Math.hypot(
+      mouseX - currentX,
+      mouseY - currentY
+    );
+
+    if (distance > 0.5) {
+      requestAnimationFrame(animateGlow);
+    } else {
+      animationRunning = false;
+    }
   }
 
   animateGlow();
 }
 
 
-/* ---------- 2. BARRA DE PROGRESSO ---------- */
+/* =========================================
+   2. BARRA DE PROGRESSO DA PÁGINA
+========================================= */
 
-const progress = document.querySelector("#progress");
+const progressBar = document.querySelector("#progress");
 
 function updateProgress() {
-  if (!progress) return;
+  if (!progressBar) return;
 
-  const available =
+  const scrollableHeight =
     document.documentElement.scrollHeight - window.innerHeight;
 
-  const percentage =
-    available > 0
-      ? (window.scrollY / available) * 100
+  const progress =
+    scrollableHeight > 0
+      ? (window.scrollY / scrollableHeight) * 100
       : 0;
 
-  progress.style.width = `${percentage}%`;
+  progressBar.style.width = `${progress}%`;
 }
 
 window.addEventListener("scroll", updateProgress, {
@@ -61,45 +82,55 @@ window.addEventListener("scroll", updateProgress, {
 updateProgress();
 
 
-/* ---------- 3. MENU RESPONSIVO ---------- */
+/* =========================================
+   3. MENU RESPONSIVO
+========================================= */
 
 const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
+const navigation = document.querySelector(".nav");
 
-if (menuToggle && nav) {
+function closeMenu() {
+  if (!menuToggle || !navigation) return;
+
+  navigation.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}
+
+if (menuToggle && navigation) {
   menuToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
+    const isOpen = navigation.classList.toggle("open");
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Fechar menu" : "Abrir menu"
+      "aria-expanded",
+      String(isOpen)
     );
   });
 
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Abrir menu");
-    });
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
   });
 
   document.addEventListener("click", (event) => {
-    if (
-      nav.classList.contains("open") &&
-      !nav.contains(event.target) &&
-      !menuToggle.contains(event.target)
-    ) {
-      nav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Abrir menu");
+    const clickedInsideMenu =
+      navigation.contains(event.target) ||
+      menuToggle.contains(event.target);
+
+    if (!clickedInsideMenu) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 850) {
+      closeMenu();
     }
   });
 }
 
 
-/* ---------- 4. ANIMAÇÕES AO ROLAR A PÁGINA ---------- */
+/* =========================================
+   4. ANIMAÇÕES AO ROLAR A PÁGINA
+========================================= */
 
 const revealElements = document.querySelectorAll(".reveal");
 
@@ -114,14 +145,14 @@ if ("IntersectionObserver" in window) {
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: "0px 0px -35px 0px"
+      threshold: 0.12
     }
   );
 
   revealElements.forEach((element) => {
     revealObserver.observe(element);
   });
+
 } else {
   revealElements.forEach((element) => {
     element.classList.add("visible");
@@ -129,14 +160,16 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* ---------- 5. FILTROS DE HABILIDADES ---------- */
+/* =========================================
+   5. FILTRO DE HABILIDADES
+========================================= */
 
 const skillTabs = document.querySelectorAll(".skill-tab");
 const skillCards = document.querySelectorAll(".skill-card");
 
 skillTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
-    const filter = tab.dataset.filter;
+    const selectedFilter = tab.dataset.filter;
 
     skillTabs.forEach((item) => {
       item.classList.remove("active");
@@ -150,7 +183,8 @@ skillTabs.forEach((tab) => {
       const category = card.dataset.category;
 
       const shouldShow =
-        filter === "all" || category === filter;
+        selectedFilter === "all" ||
+        category === selectedFilter;
 
       card.classList.toggle("hidden", !shouldShow);
     });
@@ -158,49 +192,57 @@ skillTabs.forEach((tab) => {
 });
 
 
-/* ---------- 6. GALERIAS DOS PROJETOS ---------- */
-
-/*
-  Cada galeria tem suas próprias imagens e seu próprio índice.
-  As imagens alternam automaticamente a cada 5 segundos.
-  Também é possível navegar manualmente pelas setas.
-*/
+/* =========================================
+   6. GALERIAS DE PROJETOS
+========================================= */
 
 const galleries = document.querySelectorAll("[data-gallery]");
 
 galleries.forEach((gallery) => {
   const image = gallery.querySelector(".project-shot");
-  const previous = gallery.querySelector("[data-gallery-prev]");
-  const next = gallery.querySelector("[data-gallery-next]");
+  const previousButton = gallery.querySelector("[data-gallery-prev]");
+  const nextButton = gallery.querySelector("[data-gallery-next]");
   const counter = gallery.querySelector("[data-gallery-counter]");
 
-  if (!image) return;
+  if (!image || !previousButton || !nextButton || !counter) {
+    return;
+  }
 
   let images = [];
 
   try {
     images = JSON.parse(image.dataset.images || "[]");
   } catch (error) {
-    console.error("Não foi possível carregar as imagens da galeria.", error);
+    console.error("Não foi possível carregar as imagens da galeria:", error);
     return;
   }
 
-  if (images.length === 0) return;
+  if (!images.length) return;
 
   let currentIndex = 0;
-  let intervalId = null;
+  let autoplay;
 
   function showImage(index) {
     currentIndex = (index + images.length) % images.length;
 
-    image.src = images[currentIndex];
+    image.style.opacity = "0";
 
-    if (counter) {
-      const current = String(currentIndex + 1).padStart(2, "0");
-      const total = String(images.length).padStart(2, "0");
+    window.setTimeout(() => {
+      image.src = images[currentIndex];
 
-      counter.textContent = `${current} / ${total}`;
-    }
+      image.onload = () => {
+        image.style.opacity = "1";
+      };
+
+      image.onerror = () => {
+        image.style.opacity = "1";
+        console.warn("Imagem não encontrada:", images[currentIndex]);
+      };
+
+    }, 150);
+
+    counter.textContent =
+      `${String(currentIndex + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`;
   }
 
   function nextImage() {
@@ -211,55 +253,49 @@ galleries.forEach((gallery) => {
     showImage(currentIndex - 1);
   }
 
-  function startAutoPlay() {
-    if (images.length < 2) return;
+  function startAutoplay() {
+    stopAutoplay();
 
-    stopAutoPlay();
-
-    intervalId = window.setInterval(() => {
-      nextImage();
-    }, 5000);
-  }
-
-  function stopAutoPlay() {
-    if (intervalId !== null) {
-      window.clearInterval(intervalId);
-      intervalId = null;
+    if (images.length > 1) {
+      autoplay = window.setInterval(nextImage, 5000);
     }
   }
 
-  if (next) {
-    next.addEventListener("click", () => {
-      nextImage();
-      startAutoPlay();
-    });
+  function stopAutoplay() {
+    if (autoplay) {
+      window.clearInterval(autoplay);
+    }
   }
 
-  if (previous) {
-    previous.addEventListener("click", () => {
-      previousImage();
-      startAutoPlay();
-    });
-  }
+  previousButton.addEventListener("click", () => {
+    previousImage();
+    startAutoplay();
+  });
 
-  // Pausa a troca automática quando o visitante interage
-  // com a galeria e retoma quando sai dela.
-  gallery.addEventListener("mouseenter", stopAutoPlay);
-  gallery.addEventListener("mouseleave", startAutoPlay);
+  nextButton.addEventListener("click", () => {
+    nextImage();
+    startAutoplay();
+  });
 
-  gallery.addEventListener("focusin", stopAutoPlay);
-  gallery.addEventListener("focusout", startAutoPlay);
+  gallery.addEventListener("mouseenter", stopAutoplay);
+  gallery.addEventListener("mouseleave", startAutoplay);
+
+  gallery.addEventListener("focusin", stopAutoplay);
+  gallery.addEventListener("focusout", startAutoplay);
 
   showImage(0);
-  startAutoPlay();
+  startAutoplay();
 });
 
 
-/* ---------- 7. TRADUÇÕES ---------- */
+/* =========================================
+   7. TRADUÇÕES
+========================================= */
 
 const translations = {
 
   pt: {
+
     navAbout: "Sobre",
     navSkills: "Habilidades",
     navEducation: "Formação",
@@ -267,29 +303,35 @@ const translations = {
     navContact: "Contato ↗",
 
     heroTitle: "Dados em foco.<br><em>Possibilidades</em><br>em movimento.",
-    heroRole: "— Analista de Dados",
+    heroRole: "Analista de Dados",
     heroDescription: "Transformando dados em informações que fazem a diferença.",
-    requestCv: "Solicitar currículo",
-    privacyNote: "Currículo disponibilizado mediante solicitação.",
     scrollCue: "ROLE PARA EXPLORAR",
 
     aboutEyebrow: "01 / SOBRE MIM",
     aboutTitle: "Dados que contam<br><em>histórias e respostas.</em>",
-    aboutLead: "Minha base em tecnologia começou no desenvolvimento Back-End, experiência que despertou meu interesse por programação e bancos de dados.",
-    aboutBody: "Hoje, concentro meus projetos em Análise de Dados: consultas SQL, organização e exploração de bases com Python, relatórios no Excel e dashboards no Power BI.",
-    aboutEnd: "Nos projetos práticos, trabalho da pergunta à análise: estruturo os dados, investigo padrões e apresento os resultados de forma clara para apoiar decisões.",
-    focusLabel: "Áreas de interesse",
+
+    aboutLead:
+      "Minha trajetória na tecnologia começou com o desenvolvimento Back-End, experiência que despertou meu interesse por programação, lógica e bancos de dados.",
+
+    aboutBody:
+      "Em 2023, concluí o bootcamp de Desenvolvimento Back-End da iFood em parceria com a Cubos Academy, com 500 horas de formação. Posteriormente, participei do programa Tecnologia para Todos, da Escola da Nuvem, ampliando meus conhecimentos em tecnologia.",
+
+    aboutEnd:
+      "Atualmente, estou em formação em Análise de Dados pela Generation Brasil. Tenho explorado ferramentas como SQL, Python, Excel e Power BI em atividades e projetos práticos, trabalhando desde a organização e consulta de dados até a criação de dashboards e apresentação de resultados. Tenho especial interesse em bancos de dados e visualização de informações, áreas nas quais quero continuar aprofundando meus conhecimentos.",
+
+    focusLabel: "ÁREAS DE INTERESSE",
 
     skillsEyebrow: "02 / FERRAMENTAS",
     skillsTitle: "Tecnologias que<br><em>colocam dados em ação.</em>",
     skillsIntro: "Ferramentas utilizadas nos estudos e projetos práticos.",
+
     filterAll: "Todas",
     filterData: "Dados",
     filterVisual: "Visualização",
     filterDev: "Desenvolvimento",
 
-    pythonDesc: "Manipulação e análise de dados",
     sqlDesc: "Consultas e bancos de dados relacionais",
+    pythonDesc: "Manipulação e análise de dados",
     powerbiDesc: "Dashboards e visualização de dados",
     excelDesc: "Organização, análise e relatórios",
     gitDesc: "Versionamento e projetos",
@@ -299,11 +341,13 @@ const translations = {
 
     educationEyebrow: "03 / FORMAÇÃO",
     educationTitle: "Aprender, testar,<br><em>evoluir.</em>",
+
     genCourse: "Bootcamp de Análise de Dados",
     inProgress: "Em andamento",
     completed: "Concluído",
     backendCourse: "Bootcamp de Desenvolvimento Back-End",
     completed2: "Concluído",
+
     certifications: "CERTIFICAÇÕES",
     pythonCert: "Fundamentos de Python <span>— Santander Open Academy</span>",
     securityCert: "Fundamentos de Segurança Cibernética <span>— IBM / Santander Open Academy</span>",
@@ -328,23 +372,18 @@ const translations = {
     moreStudies: "MAIS ESTUDOS E EXERCÍCIOS",
     exploreGithub: "Explorar GitHub completo ↗",
 
-    resumeEyebrow: "05 / CURRÍCULO",
-    resumeTitle: "Vamos construir<br><em>novas possibilidades?</em>",
-    resumeDescription: "Estou em busca de uma oportunidade para iniciar minha trajetória profissional na área de Análise de Dados.",
-    resumeLabel: "CURRÍCULO PROFISSIONAL",
-    resumeCardDescription: "Análise de Dados · SQL · Python · Power BI",
-    resumeButton: "Solicitar currículo",
-    resumeNote: "Envie uma mensagem para solicitar uma cópia do currículo.",
-
-    contactEyebrow: "06 / CONTATO",
+    contactEyebrow: "05 / CONTATO",
     contactTitle: "Vamos trocar<br><em>ideias?</em>",
     contactText: "Para oportunidades profissionais, parcerias ou para conversar sobre projetos de dados, entre em contato.",
-    requestCvBottom: "Solicitar currículo ↗",
+
+    footerCredit: "Desenvolvido por Daniela Carvalho<br><span>Analista de Dados</span>",
     backTop: "VOLTAR AO TOPO ↑"
+
   },
 
 
   en: {
+
     navAbout: "About",
     navSkills: "Skills",
     navEducation: "Education",
@@ -352,29 +391,35 @@ const translations = {
     navContact: "Contact ↗",
 
     heroTitle: "Data in focus.<br><em>Possibilities</em><br>in motion.",
-    heroRole: "— Data Analyst",
-    heroDescription: "Turning data into meaningful information.",
-    requestCv: "Request résumé",
-    privacyNote: "Résumé available upon request.",
+    heroRole: "Data Analyst",
+    heroDescription: "Turning data into information that makes a difference.",
     scrollCue: "SCROLL TO EXPLORE",
 
     aboutEyebrow: "01 / ABOUT ME",
     aboutTitle: "Data that tells<br><em>stories and answers.</em>",
-    aboutLead: "My background in technology began with Back-End development, an experience that sparked my interest in programming and databases.",
-    aboutBody: "Today, I focus my projects on Data Analytics: SQL queries, data organization and exploration with Python, Excel reports, and Power BI dashboards.",
-    aboutEnd: "In practical projects, I work from the question to the analysis: structuring data, investigating patterns, and presenting clear results to support decisions.",
-    focusLabel: "Areas of interest",
+
+    aboutLead:
+      "My journey in technology began with Back-End development, an experience that sparked my interest in programming, logic and databases.",
+
+    aboutBody:
+      "In 2023, I completed the 500-hour Back-End Development Bootcamp by iFood in partnership with Cubos Academy. Later, I participated in Escola da Nuvem's Tecnologia para Todos program, expanding my knowledge of technology.",
+
+    aboutEnd:
+      "I am currently studying Data Analytics through Generation Brasil. I have been exploring tools such as SQL, Python, Excel and Power BI through practical activities and projects, working with data organization and queries as well as dashboard development and results presentation. I am especially interested in databases and data visualization, areas in which I want to continue developing my skills.",
+
+    focusLabel: "AREAS OF INTEREST",
 
     skillsEyebrow: "02 / TOOLS",
     skillsTitle: "Technologies that<br><em>put data into action.</em>",
     skillsIntro: "Tools used in my studies and practical projects.",
+
     filterAll: "All",
     filterData: "Data",
     filterVisual: "Visualization",
     filterDev: "Development",
 
-    pythonDesc: "Data manipulation and analysis",
     sqlDesc: "Queries and relational databases",
+    pythonDesc: "Data manipulation and analysis",
     powerbiDesc: "Dashboards and data visualization",
     excelDesc: "Organization, analysis and reporting",
     gitDesc: "Version control and projects",
@@ -383,19 +428,21 @@ const translations = {
     nodeDesc: "Back-End development fundamentals",
 
     educationEyebrow: "03 / EDUCATION",
-    educationTitle: "Learn, test,<br><em>evolve.</em>",
+    educationTitle: "Learn, experiment,<br><em>grow.</em>",
+
     genCourse: "Data Analytics Bootcamp",
     inProgress: "In progress",
     completed: "Completed",
     backendCourse: "Back-End Development Bootcamp",
     completed2: "Completed",
+
     certifications: "CERTIFICATIONS",
     pythonCert: "Python Fundamentals <span>— Santander Open Academy</span>",
     securityCert: "Cybersecurity Fundamentals <span>— IBM / Santander Open Academy</span>",
 
     projectsEyebrow: "04 / PROJECTS",
     projectsTitle: "Analysis in practice.<br><em>Learning in action.</em>",
-    projectsIntro: "Practical projects involving databases, data analysis and visualization.",
+    projectsIntro: "Practical projects involving databases, data analysis and information visualization.",
 
     healthKicker: "DATABASES • ANALYSIS",
     healthProjectTitle: "Healthcare Center <span>(Triage)</span>",
@@ -407,29 +454,24 @@ const translations = {
 
     tourismKicker: "POWER BI • VISUALIZATION",
     tourismProjectTitle: "Tourism Analysis",
-    tourismProjectDesc: "A study project involving data organization and dashboard development for tourism analysis.",
+    tourismProjectDesc: "A study project involving information organization and dashboard development for tourism analysis.",
 
     viewRepo: "VIEW ON GITHUB <b>↗</b>",
     moreStudies: "MORE STUDIES AND EXERCISES",
-    exploreGithub: "Explore full GitHub profile ↗",
+    exploreGithub: "Explore my GitHub ↗",
 
-    resumeEyebrow: "05 / RÉSUMÉ",
-    resumeTitle: "Let's build<br><em>new possibilities?</em>",
-    resumeDescription: "I am looking for an opportunity to begin my professional career in Data Analytics.",
-    resumeLabel: "PROFESSIONAL RÉSUMÉ",
-    resumeCardDescription: "Data Analytics · SQL · Python · Power BI",
-    resumeButton: "Request résumé",
-    resumeNote: "Send a message to request a copy of my résumé.",
-
-    contactEyebrow: "06 / CONTACT",
+    contactEyebrow: "05 / CONTACT",
     contactTitle: "Let's exchange<br><em>ideas?</em>",
     contactText: "For professional opportunities, partnerships or conversations about data projects, feel free to get in touch.",
-    requestCvBottom: "Request résumé ↗",
+
+    footerCredit: "Developed by Daniela Carvalho<br><span>Data Analyst</span>",
     backTop: "BACK TO TOP ↑"
+
   },
 
 
   es: {
+
     navAbout: "Sobre mí",
     navSkills: "Habilidades",
     navEducation: "Formación",
@@ -437,43 +479,51 @@ const translations = {
     navContact: "Contacto ↗",
 
     heroTitle: "Datos en foco.<br><em>Posibilidades</em><br>en movimiento.",
-    heroRole: "— Analista de Datos",
+    heroRole: "Analista de Datos",
     heroDescription: "Transformando datos en información que marca la diferencia.",
-    requestCv: "Solicitar currículum",
-    privacyNote: "Currículum disponible a solicitud.",
     scrollCue: "DESLIZA PARA EXPLORAR",
 
     aboutEyebrow: "01 / SOBRE MÍ",
     aboutTitle: "Datos que cuentan<br><em>historias y respuestas.</em>",
-    aboutLead: "Mi experiencia en tecnología comenzó con el desarrollo Back-End, una experiencia que despertó mi interés por la programación y las bases de datos.",
-    aboutBody: "Hoy, centro mis proyectos en el Análisis de Datos: consultas SQL, organización y exploración de bases con Python, informes en Excel y dashboards en Power BI.",
-    aboutEnd: "En los proyectos prácticos, trabajo desde la pregunta hasta el análisis: estructuro los datos, investigo patrones y presento resultados claros para apoyar decisiones.",
-    focusLabel: "Áreas de interés",
+
+    aboutLead:
+      "Mi trayectoria en tecnología comenzó con el desarrollo Back-End, una experiencia que despertó mi interés por la programación, la lógica y las bases de datos.",
+
+    aboutBody:
+      "En 2023, completé el Bootcamp de Desarrollo Back-End de iFood en colaboración con Cubos Academy, con 500 horas de formación. Posteriormente, participé en el programa Tecnologia para Todos de Escola da Nuvem, ampliando mis conocimientos en tecnología.",
+
+    aboutEnd:
+      "Actualmente, estoy formándome en Análisis de Datos a través de Generation Brasil. He estado explorando herramientas como SQL, Python, Excel y Power BI mediante actividades y proyectos prácticos, trabajando desde la organización y consulta de datos hasta la creación de dashboards y la presentación de resultados. Tengo especial interés en las bases de datos y la visualización de información, áreas en las que quiero seguir desarrollando mis conocimientos.",
+
+    focusLabel: "ÁREAS DE INTERÉS",
 
     skillsEyebrow: "02 / HERRAMIENTAS",
     skillsTitle: "Tecnologías que<br><em>ponen los datos en acción.</em>",
     skillsIntro: "Herramientas utilizadas en mis estudios y proyectos prácticos.",
+
     filterAll: "Todas",
     filterData: "Datos",
     filterVisual: "Visualización",
     filterDev: "Desarrollo",
 
-    pythonDesc: "Manipulación y análisis de datos",
     sqlDesc: "Consultas y bases de datos relacionales",
+    pythonDesc: "Manipulación y análisis de datos",
     powerbiDesc: "Dashboards y visualización de datos",
     excelDesc: "Organización, análisis e informes",
     gitDesc: "Control de versiones y proyectos",
     colabDesc: "Notebooks para análisis",
-    mysqlDesc: "Modelado y consultas en bases de datos",
+    mysqlDesc: "Modelado y consultas de bases de datos",
     nodeDesc: "Fundamentos de desarrollo Back-End",
 
     educationEyebrow: "03 / FORMACIÓN",
     educationTitle: "Aprender, probar,<br><em>evolucionar.</em>",
+
     genCourse: "Bootcamp de Análisis de Datos",
     inProgress: "En curso",
-    completed: "Finalizado",
+    completed: "Completado",
     backendCourse: "Bootcamp de Desarrollo Back-End",
-    completed2: "Finalizado",
+    completed2: "Completado",
+
     certifications: "CERTIFICACIONES",
     pythonCert: "Fundamentos de Python <span>— Santander Open Academy</span>",
     securityCert: "Fundamentos de Ciberseguridad <span>— IBM / Santander Open Academy</span>",
@@ -492,31 +542,27 @@ const translations = {
 
     tourismKicker: "POWER BI • VISUALIZACIÓN",
     tourismProjectTitle: "Análisis de Turismo",
-    tourismProjectDesc: "Proyecto de estudio con organización de información y creación de un dashboard para analizar el turismo.",
+    tourismProjectDesc: "Proyecto de estudio con organización de información y creación de un dashboard para el análisis del turismo.",
 
     viewRepo: "VER EN GITHUB <b>↗</b>",
     moreStudies: "MÁS ESTUDIOS Y EJERCICIOS",
     exploreGithub: "Explorar GitHub completo ↗",
 
-    resumeEyebrow: "05 / CURRÍCULUM",
-    resumeTitle: "¿Construimos<br><em>nuevas posibilidades?</em>",
-    resumeDescription: "Estoy buscando una oportunidad para iniciar mi trayectoria profesional en el área de Análisis de Datos.",
-    resumeLabel: "CURRÍCULUM PROFESIONAL",
-    resumeCardDescription: "Análisis de Datos · SQL · Python · Power BI",
-    resumeButton: "Solicitar currículum",
-    resumeNote: "Envía un mensaje para solicitar una copia de mi currículum.",
-
-    contactEyebrow: "06 / CONTACTO",
+    contactEyebrow: "05 / CONTACTO",
     contactTitle: "¿Intercambiamos<br><em>ideas?</em>",
     contactText: "Para oportunidades profesionales, colaboraciones o conversaciones sobre proyectos de datos, ponte en contacto.",
-    requestCvBottom: "Solicitar currículum ↗",
+
+    footerCredit: "Desarrollado por Daniela Carvalho<br><span>Analista de Datos</span>",
     backTop: "VOLVER ARRIBA ↑"
+
   }
 
 };
 
 
-/* ---------- 8. APLICAR IDIOMA ---------- */
+/* =========================================
+   8. TROCA DE IDIOMA
+========================================= */
 
 const languageSelect = document.querySelector("#languageSelect");
 
@@ -530,9 +576,7 @@ function setLanguage(language) {
   document.documentElement.lang =
     selectedLanguage === "pt"
       ? "pt-BR"
-      : selectedLanguage === "en"
-        ? "en"
-        : "es";
+      : selectedLanguage;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
@@ -542,55 +586,47 @@ function setLanguage(language) {
     }
   });
 
-  // O título da aba permanece sempre com o nome.
-  document.title = "Daniela Carvalho";
-
-  // Atualiza os nomes acessíveis das setas das galerias.
-  const galleryLabels = selectedLanguage === "pt"
-    ? ["Imagem anterior", "Próxima imagem"]
-    : selectedLanguage === "en"
-      ? ["Previous image", "Next image"]
-      : ["Imagen anterior", "Siguiente imagen"];
-
-  document.querySelectorAll("[data-gallery-prev]").forEach((button) => {
-    button.setAttribute("aria-label", galleryLabels[0]);
-  });
-
-  document.querySelectorAll("[data-gallery-next]").forEach((button) => {
-    button.setAttribute("aria-label", galleryLabels[1]);
-  });
-
-  if (menuToggle) {
-    const isOpen = nav?.classList.contains("open") || false;
-
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen
-        ? (selectedLanguage === "en" ? "Close menu" : selectedLanguage === "es" ? "Cerrar menú" : "Fechar menu")
-        : (selectedLanguage === "en" ? "Open menu" : selectedLanguage === "es" ? "Abrir menú" : "Abrir menu")
-    );
+  if (languageSelect) {
+    languageSelect.value = selectedLanguage;
   }
 
-  localStorage.setItem("portfolio-language", selectedLanguage);
+  try {
+    localStorage.setItem("portfolio-language", selectedLanguage);
+  } catch (error) {
+    console.warn("Não foi possível salvar o idioma escolhido.");
+  }
 }
 
+
 if (languageSelect) {
-  const savedLanguage = localStorage.getItem("portfolio-language") || "pt";
-
-  languageSelect.value = translations[savedLanguage]
-    ? savedLanguage
-    : "pt";
-
-  setLanguage(languageSelect.value);
-
   languageSelect.addEventListener("change", (event) => {
     setLanguage(event.target.value);
   });
 }
 
 
-/* ---------- 9. AJUSTES INICIAIS ---------- */
+/* =========================================
+   9. RECUPERAR IDIOMA SALVO
+========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-  document.title = "Daniela Carvalho";
-});
+let savedLanguage = "pt";
+
+try {
+  savedLanguage = localStorage.getItem("portfolio-language") || "pt";
+} catch (error) {
+  savedLanguage = "pt";
+}
+
+setLanguage(savedLanguage);
+
+
+/* =========================================
+   10. ANO AUTOMÁTICO NO RODAPÉ
+========================================= */
+
+const footerCopy = document.querySelector(".footer-copy");
+
+if (footerCopy) {
+  footerCopy.textContent =
+    `© ${new Date().getFullYear()} Daniela Carvalho`;
+}
