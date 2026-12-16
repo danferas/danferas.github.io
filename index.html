@@ -1,137 +1,634 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Daniela Carvalho — Analista de Dados. Projetos em SQL, Python, Excel e Power BI.">
-  <title>Portfólio | Daniela Carvalho</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Portfólio de Daniela Carvalho — Análise de Dados, SQL, Python, Power BI e bancos de dados.">
+  <meta name="theme-color" content="#130d12">
+
+  <title>Daniela Carvalho</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="cursor-glow"></div>
-  <div class="cursor-dot"></div>
-  <div class="page-glow glow-one"></div><div class="page-glow glow-two"></div>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- Efeito de fumaça que acompanha o mouse -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
   <header class="topbar">
-    <a class="brand" href="#inicio"><span class="brand-mark">D.</span><span>PORTFÓLIO</span></a>
-    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    <nav class="nav-links">
-      <a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#projetos">Projetos</a><a href="#formacao">Formação</a><a href="#contato">Contato</a>
-      <select id="language" aria-label="Selecionar idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+    <a class="brand" href="#inicio" aria-label="Voltar ao início">D<span>.</span>C</a>
+
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#sobre" data-i18n="navAbout">Sobre</a>
+      <a href="#habilidades" data-i18n="navSkills">Habilidades</a>
+      <a href="#formacao" data-i18n="navEducation">Formação</a>
+      <a href="#projetos" data-i18n="navProjects">Projetos</a>
+      <a href="#contato" data-i18n="navContact">Contato ↗</a>
+
+      <label class="language-picker">
+        <span class="sr-only">Idioma</span>
+        <select id="languageSelect" aria-label="Selecionar idioma">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+      </label>
     </nav>
   </header>
 
   <main>
-    <section class="hero section" id="inicio">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse"></span> PORTFÓLIO • DATA ANALYTICS</p>
-        <h1>Daniela <span>Carvalho</span></h1>
-        <h2>Analista de Dados</h2>
-        <p class="hero-description">Transformando dados em informações que fazem a diferença.</p>
-        <div class="social-actions">
-          <a class="social-btn primary" href="https://github.com/danferas" target="_blank" rel="noreferrer"><i class="devicon-github-original"></i> GitHub <span>↗</span></a>
-          <a class="social-btn" href="https://linkedin.com/in/danielac-dos-santos/" target="_blank" rel="noreferrer"><i class="devicon-linkedin-plain"></i> LinkedIn <span>↗</span></a>
-          <a class="social-btn" href="mailto:dccarvalhodaniela@gmail.com"><span class="mail-icon">✉</span> E-mail <span>↗</span></a>
+
+    <!-- INÍCIO -->
+    <section class="hero section-wrap" id="inicio">
+
+      <div class="hero-copy reveal">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          PORTFÓLIO • DATA ANALYTICS
+        </p>
+
+        <h1 data-i18n="heroTitle">
+          Dados em foco.<br>
+          <em>Possibilidades</em><br>
+          em movimento.
+        </h1>
+
+        <p class="hero-name">
+          Daniela Carvalho
+          <span data-i18n="heroRole">— Analista de Dados</span>
+        </p>
+
+        <p class="hero-description" data-i18n="heroDescription">
+          Transformando dados em informações que fazem a diferença.
+        </p>
+
+        <div class="hero-actions hero-links">
+          <a class="button button-primary" href="https://github.com/danferas" target="_blank" rel="noopener noreferrer">
+            <span class="brand-icon">⌘</span>
+            GitHub
+            <span>↗</span>
+          </a>
+
+          <a class="button button-outline" href="https://linkedin.com/in/danielac-dos-santos/" target="_blank" rel="noopener noreferrer">
+            <span class="brand-icon">in</span>
+            LinkedIn
+            <span>↗</span>
+          </a>
+
+          <a class="button button-cv" href="mailto:dccarvalhodaniela@gmail.com?subject=Solicitação%20de%20currículo">
+            <span>↗</span>
+            <span data-i18n="requestCv">Solicitar currículo</span>
+          </a>
         </div>
+
+        <p class="privacy-note" data-i18n="privacyNote">
+          Currículo disponibilizado mediante solicitação.
+        </p>
       </div>
-      <div class="hero-visual">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="profile-frame"><img src="https://github.com/danferas.png" alt="Foto de perfil do GitHub"></div>
-        <div class="floating-tag tag-sql"><i class="devicon-mysql-original"></i> SQL</div>
-        <div class="floating-tag tag-power"><span class="power-icon">▥</span> Power BI</div>
-        <div class="floating-tag tag-python"><i class="devicon-python-plain"></i> Python</div>
+
+      <div class="hero-art portrait-wrap reveal">
+
+        <div class="portrait-orbit orbit-one"></div>
+        <div class="portrait-orbit orbit-two"></div>
+
+        <div class="portrait-frame">
+          <img
+            src="https://github.com/danferas.png"
+            alt="Foto de perfil de Daniela Carvalho"
+            class="profile-photo"
+            loading="eager"
+          >
+        </div>
+
+        <span class="portrait-tag tag-python">PYTHON</span>
+        <span class="portrait-tag tag-sql">SQL</span>
+        <span class="portrait-tag tag-bi">POWER BI</span>
+        <span class="portrait-tag tag-excel">EXCEL</span>
+
+        <span class="portrait-cross">✳</span>
       </div>
-      <a class="scroll-cue" href="#sobre">ROLE PARA EXPLORAR <span>↓</span></a>
+
+      <a class="scroll-cue" href="#sobre">
+        <span class="scroll-line"></span>
+        <span data-i18n="scrollCue">ROLE PARA EXPLORAR</span>
+      </a>
+
+      <div class="hero-index">01 <span>/ 05</span></div>
+
     </section>
 
-    <section class="section about-section" id="sobre">
-      <div class="section-heading"><p class="eyebrow">01 / SOBRE MIM</p><h2>Curiosidade que virou <span>análise.</span></h2></div>
-      <div class="about-content">
-        <p>Meu interesse por tecnologia começou na escola, quando eu ajudava na sala de informática e descobri que gostava de trabalhar com computadores e ajudar outras pessoas a utilizá-los. Mais tarde, uma formação em Enfermagem me trouxe aprendizados sobre responsabilidade, organização e trabalho em equipe.</p>
-        <p>Em 2023, voltei à tecnologia por meio de um bootcamp de Desenvolvimento Back-End. O contato com programação e, principalmente, com bancos de dados despertou meu interesse pela área de Dados. Desde então, venho aprofundando meus conhecimentos e desenvolvendo projetos práticos em <strong>SQL, Python, estatística, Excel e Power BI</strong>, explorando desde a organização e análise dos dados até a criação de visualizações e dashboards.</p>
-        <p>Atualmente, participo do bootcamp de Análise de Dados da Generation Brasil e sigo construindo meu portfólio com projetos que colocam esses conhecimentos em prática.</p>
+    <!-- SOBRE MIM -->
+    <section class="section-wrap about section-block" id="sobre">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="aboutEyebrow">01 / SOBRE MIM</p>
+
+        <h2 data-i18n="aboutTitle">
+          Dados que contam<br>
+          <em>histórias e respostas.</em>
+        </h2>
+      </div>
+
+      <div class="about-content reveal">
+
+        <p class="about-lead" data-i18n="aboutLead">
+          Minha base em tecnologia começou no desenvolvimento Back-End, experiência que despertou meu interesse por programação e bancos de dados.
+        </p>
+
+        <p data-i18n="aboutBody">
+          Hoje, concentro meus projetos em Análise de Dados: consultas SQL, organização e exploração de bases com Python, relatórios no Excel e dashboards no Power BI.
+        </p>
+
+        <p data-i18n="aboutEnd">
+          Nos projetos práticos, trabalho da pergunta à análise: estruturo os dados, investigo padrões e apresento os resultados de forma clara para apoiar decisões.
+        </p>
+
+        <div class="about-note">
+          <span class="note-mark">✳</span>
+          <span data-i18n="focusLabel">Áreas de interesse</span>
+          <strong>Banco de Dados · Power BI</strong>
+        </div>
+
       </div>
     </section>
 
-    <section class="section" id="habilidades">
-      <div class="section-heading"><p class="eyebrow">02 / FERRAMENTAS</p><h2>Habilidades & <span>tecnologias</span></h2><p class="section-subtitle">Ferramentas utilizadas nos estudos e projetos.</p></div>
-      <div class="skills-grid">
-        <div class="skill-card"><i class="devicon-python-plain colored"></i><b>Python</b><small>Análise e manipulação</small></div>
-        <div class="skill-card"><i class="devicon-mysql-original colored"></i><b>SQL</b><small>Consultas e bancos de dados</small></div>
-        <div class="skill-card"><span class="skill-symbol power-bi">▥</span><b>Power BI</b><small>Dashboards e visualização</small></div>
-        <div class="skill-card"><span class="skill-symbol excel">X</span><b>Excel</b><small>Relatórios e análise</small></div>
-        <div class="skill-card"><i class="devicon-git-plain colored"></i><b>Git</b><small>Versionamento</small></div>
-        <div class="skill-card"><i class="devicon-github-original"></i><b>GitHub</b><small>Projetos e portfólio</small></div>
-        <div class="skill-card"><i class="devicon-google-plain colored"></i><b>Google Colab</b><small>Notebooks Python</small></div>
-        <div class="skill-card"><i class="devicon-postgresql-plain colored"></i><b>PostgreSQL</b><small>Banco de dados</small></div>
-      </div>
-    </section>
+    <!-- HABILIDADES -->
+    <section class="skills-section section-block" id="habilidades">
+      <div class="section-wrap">
 
-    <section class="section projects-section" id="projetos">
-      <div class="section-heading"><p class="eyebrow">03 / PORTFÓLIO</p><h2>Projetos em <span>destaque.</span></h2><p class="section-subtitle">Projetos práticos com diferentes ferramentas e etapas da análise de dados.</p></div>
-      <article class="featured-project">
-        <a class="project-image image-link" href="https://github.com/danferas/posto-de-saude" target="_blank" rel="noreferrer" aria-label="Abrir projeto Posto de Saúde no GitHub">
-          <img src="https://raw.githubusercontent.com/danferas/danferas.github.io/main/images/dashboard-posto.png" alt="Prévia do dashboard do projeto Posto de Saúde" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="image-placeholder"><span>PROJETO PRINCIPAL</span><strong>POSTO DE SAÚDE</strong><small>Adicione dashboard-posto.png na pasta images do repositório</small></div>
-        </a>
-        <div class="featured-content">
-          <p class="project-kicker">PROJETO COMPLETO • SQL · PYTHON · EXCEL · POWER BI</p>
-          <h3>Análise de Dados — Posto de Saúde</h3>
-          <p>Projeto desenvolvido como estudo de caso para explorar dados de atendimentos em um posto de saúde. O trabalho percorre diferentes etapas de um projeto de dados: modelagem e organização do banco, consultas SQL, análise com Python, elaboração de relatório no Excel e construção de dashboard no Power BI.</p>
-          <div class="project-stages">
-            <div><b>01</b><span>Banco de dados<br><small>Estrutura e relacionamentos</small></span></div>
-            <div><b>02</b><span>Consultas SQL<br><small>Exploração dos dados</small></span></div>
-            <div><b>03</b><span>Análise<br><small>Python e Excel</small></span></div>
-            <div><b>04</b><span>Visualização<br><small>Dashboard no Power BI</small></span></div>
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="skillsEyebrow">02 / FERRAMENTAS</p>
+
+          <h2 data-i18n="skillsTitle">
+            Tecnologias que<br>
+            <em>colocam dados em ação.</em>
+          </h2>
+
+          <p class="heading-note" data-i18n="skillsIntro">
+            Ferramentas utilizadas nos estudos e projetos práticos.
+          </p>
+        </div>
+
+        <div class="skills-area reveal">
+
+          <div class="skill-tabs" role="tablist" aria-label="Categorias de ferramentas">
+
+            <button class="skill-tab active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">
+              Todas
+            </button>
+
+            <button class="skill-tab" data-filter="dados" role="tab" aria-selected="false" data-i18n="filterData">
+              Dados
+            </button>
+
+            <button class="skill-tab" data-filter="visual" role="tab" aria-selected="false" data-i18n="filterVisual">
+              Visualização
+            </button>
+
+            <button class="skill-tab" data-filter="dev" role="tab" aria-selected="false" data-i18n="filterDev">
+              Desenvolvimento
+            </button>
+
           </div>
-          <p class="disclaimer">Base de dados simulada, utilizada para fins de estudo.</p>
-          <a class="project-link" href="https://github.com/danferas/posto-de-saude" target="_blank" rel="noreferrer">Explorar projeto no GitHub <span>↗</span></a>
+
+          <div class="skills-grid">
+
+            <article class="skill-card" data-category="dados">
+              <span class="skill-number">01</span>
+              <div class="skill-symbol">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+              </div>
+              <h3>Python</h3>
+              <p data-i18n="pythonDesc">Manipulação e análise de dados</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+            <article class="skill-card featured" data-category="dados">
+              <span class="skill-number">02</span>
+              <div class="skill-symbol skill-text-symbol">SQL</div>
+              <h3>SQL</h3>
+              <p data-i18n="sqlDesc">Consultas e bancos de dados relacionais</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+            <article class="skill-card" data-category="visual">
+              <span class="skill-number">03</span>
+              <div class="skill-symbol">
+                <svg class="tool-logo powerbi-logo" viewBox="0 0 48 48" role="img" aria-label="Power BI">
+                  <path d="M5 25h8v17H5zM17 16h8v26h-8zM29 7h8v35h-8zM41 18h5v24h-5z"/>
+                  <path d="M5 20h8v3H5zM17 11h8v3h-8zM29 2h8v3h-8z" opacity=".65"/>
+                </svg>
+              </div>
+              <h3>Power BI</h3>
+              <p data-i18n="powerbiDesc">Dashboards e visualização de dados</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+            <article class="skill-card" data-category="visual">
+              <span class="skill-number">04</span>
+              <div class="skill-symbol">
+                <svg class="tool-logo excel-logo" viewBox="0 0 48 48" role="img" aria-label="Microsoft Excel">
+                  <rect x="17" y="5" width="27" height="38" rx="3"/>
+                  <path d="M17 15h27M17 25h27M17 34h27M26 5v38M35 5v38"/>
+                  <path class="excel-x" d="m4 15 10 18m0-18L4 33"/>
+                </svg>
+              </div>
+              <h3>Excel</h3>
+              <p data-i18n="excelDesc">Organização, análise e relatórios</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+            <article class="skill-card" data-category="dev">
+              <span class="skill-number">05</span>
+              <div class="skill-symbol">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+              </div>
+              <h3>Git & GitHub</h3>
+              <p data-i18n="gitDesc">Versionamento e projetos</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+            <article class="skill-card" data-category="dados">
+              <span class="skill-number">06</span>
+              <div class="skill-symbol">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg" alt="Google Colab">
+              </div>
+              <h3>Google Colab</h3>
+              <p data-i18n="colabDesc">Notebooks para análise</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+            <article class="skill-card" data-category="dados">
+              <span class="skill-number">07</span>
+              <div class="skill-symbol">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+              </div>
+              <h3>MySQL</h3>
+              <p data-i18n="mysqlDesc">Modelagem e consultas em banco de dados</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+            <article class="skill-card" data-category="dev">
+              <span class="skill-number">08</span>
+              <div class="skill-symbol">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+              </div>
+              <h3>JavaScript & Node.js</h3>
+              <p data-i18n="nodeDesc">Fundamentos de desenvolvimento Back-End</p>
+              <span class="skill-arrow">↗</span>
+            </article>
+
+          </div>
         </div>
-      </article>
-      <div class="project-grid">
-        <article class="project-card">
-          <a class="project-thumb image-thumb books-thumb" href="https://raw.githubusercontent.com/danferas/danferas.github.io/main/images/dashboard-livros.png" target="_blank" rel="noreferrer">
-            <img src="https://raw.githubusercontent.com/danferas/danferas.github.io/main/images/dashboard-livros.png" alt="Prévia do dashboard de livros" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <span class="thumb-fallback"><b>BOOKS<br>ANALYTICS</b><small>Adicione dashboard-livros.png à pasta images</small></span>
-          </a>
-          <div class="project-card-body"><p class="project-kicker">DASHBOARD • POWER BI</p><h3>Dashboard de Livros</h3><p>Visualização de dados sobre livros, com indicadores e exploração das informações da base utilizada no projeto.</p><div class="card-actions"><a href="#" class="project-link muted-link">Adicionar link do dashboard ↗</a><a href="#" class="text-link">GitHub ↗</a></div></div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb image-thumb travel-thumb" href="https://raw.githubusercontent.com/danferas/danferas.github.io/main/images/dashboard-turismo.png" target="_blank" rel="noreferrer">
-            <img src="https://raw.githubusercontent.com/danferas/danferas.github.io/main/images/dashboard-turismo.png" alt="Prévia do dashboard de turismo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <span class="thumb-fallback"><b>TOURISM<br>INSIGHTS</b><small>Adicione dashboard-turismo.png à pasta images</small></span>
-          </a>
-          <div class="project-card-body"><p class="project-kicker">DASHBOARD • POWER BI</p><h3>Dashboard de Turismo</h3><p>Dashboard para explorar e apresentar informações relacionadas ao turismo por meio de indicadores e visualizações.</p><div class="card-actions"><a href="#" class="project-link muted-link">Adicionar link do dashboard ↗</a><a href="#" class="text-link">GitHub ↗</a></div></div>
-        </article>
       </div>
-      <p class="projects-note">As imagens são carregadas diretamente do repositório GitHub. Adicione os arquivos com os nomes indicados na pasta images.</p>
     </section>
 
-    <section class="section" id="formacao">
-      <div class="section-heading"><p class="eyebrow">04 / FORMAÇÃO</p><h2>Aprendizado em <span>movimento.</span></h2></div>
-      <div class="timeline">
-        <div class="timeline-item"><span class="timeline-dot"></span><div><p class="timeline-date">2026 — 2027 · EM ANDAMENTO</p><h3>Bootcamp Análise de Dados</h3><p>Generation Brasil</p><small>Formação prática em análise de dados, Python, SQL, visualização e desenvolvimento de projetos.</small></div></div>
-        <div class="timeline-item"><span class="timeline-dot"></span><div><p class="timeline-date">2026 · CONCLUÍDO</p><h3>Tecnologia para Todos</h3><p>Escola da Nuvem</p><small>Carga horária: 196 horas.</small></div></div>
-        <div class="timeline-item"><span class="timeline-dot"></span><div><p class="timeline-date">2023 · CONCLUÍDO</p><h3>Bootcamp Back-End</h3><p>iFood / Cubos Academy</p><small>Formação em desenvolvimento Back-End.</small></div></div>
+    <!-- FORMAÇÃO -->
+    <section class="section-wrap section-block education" id="formacao">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="educationEyebrow">03 / FORMAÇÃO</p>
+
+        <h2 data-i18n="educationTitle">
+          Aprender, testar,<br>
+          <em>evoluir.</em>
+        </h2>
       </div>
-      <div class="certifications"><h3>Certificações</h3><p>Fundamentos de Python — Santander Open Academy</p><p>Fundamentos de Segurança Cibernética — IBM / Santander Open Academy</p></div>
+
+      <div class="education-content reveal">
+
+        <div class="timeline-item">
+          <span class="timeline-date">OUT 2026 — JAN 2027</span>
+          <div>
+            <h3 data-i18n="genCourse">Bootcamp de Análise de Dados</h3>
+            <p>Generation Brasil</p>
+            <span class="status" data-i18n="inProgress">Em andamento</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">AGO — OUT 2026</span>
+          <div>
+            <h3>Tecnologia para Todos</h3>
+            <p>Escola da Nuvem</p>
+            <span class="status done" data-i18n="completed">Concluído</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">2023</span>
+          <div>
+            <h3 data-i18n="backendCourse">Bootcamp de Desenvolvimento Back-End</h3>
+            <p>iFood / Cubos Academy · 500 horas</p>
+            <span class="status done" data-i18n="completed2">Concluído</span>
+          </div>
+        </div>
+
+        <div class="certifications">
+          <p class="eyebrow" data-i18n="certifications">CERTIFICAÇÕES</p>
+
+          <p data-i18n="pythonCert">
+            Fundamentos de Python <span>— Santander Open Academy</span>
+          </p>
+
+          <p data-i18n="securityCert">
+            Fundamentos de Segurança Cibernética <span>— IBM / Santander Open Academy</span>
+          </p>
+        </div>
+
+      </div>
     </section>
 
-    <section class="section contact-section" id="contato">
-      <p class="eyebrow">05 / CONTATO</p><h2>Vamos conversar sobre <span>dados?</span></h2>
-      <p>Estou aberta a oportunidades na área de Análise de Dados.</p>
-      <div class="social-actions centered">
-        <a class="social-btn primary" href="https://github.com/danferas" target="_blank" rel="noreferrer"><i class="devicon-github-original"></i> GitHub <span>↗</span></a>
-        <a class="social-btn" href="https://linkedin.com/in/danielac-dos-santos/" target="_blank" rel="noreferrer"><i class="devicon-linkedin-plain"></i> LinkedIn <span>↗</span></a>
-        <a class="social-btn" href="mailto:dccarvalhodaniela@gmail.com"><span class="mail-icon">✉</span> E-mail <span>↗</span></a>
+    <!-- PROJETOS -->
+    <section class="projects-section section-block" id="projetos">
+      <div class="section-wrap">
+
+        <div class="projects-top reveal">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="projectsEyebrow">04 / PROJETOS</p>
+
+            <h2 data-i18n="projectsTitle">
+              Análise na prática.<br>
+              <em>Aprendizado em ação.</em>
+            </h2>
+          </div>
+
+          <p class="projects-intro" data-i18n="projectsIntro">
+            Projetos práticos com bancos de dados, análise e visualização de informações.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- PROJETO 1 -->
+          <article class="project-card reveal">
+
+            <div class="project-gallery" data-gallery>
+              <div class="project-image-wrap">
+                <img
+                  class="project-shot"
+                  src="https://raw.githubusercontent.com/danferas/posto-de-saude/main/projeto-04-dashboard/visao_geral.png"
+                  data-images='["https://raw.githubusercontent.com/danferas/posto-de-saude/main/projeto-04-dashboard/visao_geral.png","https://raw.githubusercontent.com/danferas/posto-de-saude/main/projeto-04-dashboard/sobre_painel.png"]'
+                  alt="Dashboard do projeto Posto de Saúde"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="image-controls">
+                <span class="gallery-label">DASHBOARD / INSIGHTS</span>
+
+                <div class="gallery-buttons">
+                  <button type="button" data-gallery-prev aria-label="Imagem anterior">←</button>
+                  <span data-gallery-counter>01 / 02</span>
+                  <button type="button" data-gallery-next aria-label="Próxima imagem">→</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <p class="project-kicker" data-i18n="healthKicker">BANCO DE DADOS • ANÁLISE</p>
+
+              <h3 data-i18n="healthProjectTitle">
+                Posto de Saúde <span>(Triagem)</span>
+              </h3>
+
+              <p data-i18n="healthProjectDesc">
+                Projeto prático com foco em banco de dados e análise de informações relacionadas a atendimentos.
+              </p>
+
+              <div class="project-tags">
+                <span>MySQL</span>
+                <span>Python</span>
+                <span>Power BI</span>
+              </div>
+
+              <a class="project-link" href="https://github.com/danferas/posto-de-saude" target="_blank" rel="noopener noreferrer" data-i18n="viewRepo">
+                VER NO GITHUB <b>↗</b>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- PROJETO 2 -->
+          <article class="project-card reveal">
+
+            <div class="project-gallery" data-gallery>
+              <div class="project-image-wrap">
+                <img
+                  class="project-shot"
+                  src="https://raw.githubusercontent.com/danferas/estudos-powerbi/main/lab-powerbi/lab-powerbi-01/lab-powerbi-01.png"
+                  data-images='["https://raw.githubusercontent.com/danferas/estudos-powerbi/main/lab-powerbi/lab-powerbi-01/lab-powerbi-01.png","https://raw.githubusercontent.com/danferas/estudos-powerbi/main/lab-powerbi/lab-powerbi-01/lab-powerbi-01-insights.png"]'
+                  alt="Dashboard de análise de livros no Power BI"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="image-controls">
+                <span class="gallery-label">DASHBOARD / INSIGHTS</span>
+
+                <div class="gallery-buttons">
+                  <button type="button" data-gallery-prev aria-label="Imagem anterior">←</button>
+                  <span data-gallery-counter>01 / 02</span>
+                  <button type="button" data-gallery-next aria-label="Próxima imagem">→</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <p class="project-kicker" data-i18n="booksKicker">POWER BI • VISUALIZAÇÃO</p>
+
+              <h3 data-i18n="booksProjectTitle">Análise de Livros</h3>
+
+              <p data-i18n="booksProjectDesc">
+                Estudo de visualização de dados com indicadores e exploração de informações sobre livros.
+              </p>
+
+              <div class="project-tags">
+                <span>Power BI</span>
+                <span>Dashboard</span>
+                <span>Dados</span>
+              </div>
+
+              <a class="project-link" href="https://github.com/danferas/estudos-powerbi" target="_blank" rel="noopener noreferrer" data-i18n="viewRepo">
+                VER NO GITHUB <b>↗</b>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- PROJETO 3 -->
+          <article class="project-card reveal">
+
+            <div class="project-gallery" data-gallery>
+              <div class="project-image-wrap">
+                <img
+                  class="project-shot"
+                  src="https://raw.githubusercontent.com/danferas/estudos-powerbi/main/lab-powerbi/lab-powerbi-02/lab-powerbi-02.png"
+                  data-images='["https://raw.githubusercontent.com/danferas/estudos-powerbi/main/lab-powerbi/lab-powerbi-02/lab-powerbi-02.png","https://raw.githubusercontent.com/danferas/estudos-powerbi/main/lab-powerbi/lab-powerbi-02/lab-powerbi-02-insights.png"]'
+                  alt="Dashboard de análise de turismo no Power BI"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="image-controls">
+                <span class="gallery-label">DASHBOARD / INSIGHTS</span>
+
+                <div class="gallery-buttons">
+                  <button type="button" data-gallery-prev aria-label="Imagem anterior">←</button>
+                  <span data-gallery-counter>01 / 02</span>
+                  <button type="button" data-gallery-next aria-label="Próxima imagem">→</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <p class="project-kicker" data-i18n="tourismKicker">POWER BI • VISUALIZAÇÃO</p>
+
+              <h3 data-i18n="tourismProjectTitle">Análise de Turismo</h3>
+
+              <p data-i18n="tourismProjectDesc">
+                Projeto de estudo com organização de informações e construção de dashboard para análise de turismo.
+              </p>
+
+              <div class="project-tags">
+                <span>Power BI</span>
+                <span>Dashboard</span>
+                <span>Visualização</span>
+              </div>
+
+              <a class="project-link" href="https://github.com/danferas/estudos-powerbi" target="_blank" rel="noopener noreferrer" data-i18n="viewRepo">
+                VER NO GITHUB <b>↗</b>
+              </a>
+            </div>
+
+          </article>
+
+        </div>
+
+        <div class="more-projects reveal">
+          <span data-i18n="moreStudies">MAIS ESTUDOS E EXERCÍCIOS</span>
+
+          <a href="https://github.com/danferas" target="_blank" rel="noopener noreferrer" data-i18n="exploreGithub">
+            Explorar GitHub completo ↗
+          </a>
+        </div>
+
       </div>
-      <p class="email-line">dccarvalhodaniela@gmail.com</p>
     </section>
+
+    <!-- CURRÍCULO -->
+    <section class="resume-section section-block" id="curriculo">
+      <div class="section-wrap resume-inner">
+
+        <div class="resume-copy reveal">
+          <p class="eyebrow" data-i18n="resumeEyebrow">05 / CURRÍCULO</p>
+
+          <h2 data-i18n="resumeTitle">
+            Vamos construir<br>
+            <em>novas possibilidades?</em>
+          </h2>
+
+          <p data-i18n="resumeDescription">
+            Estou em busca de uma oportunidade para iniciar minha trajetória profissional na área de Análise de Dados.
+          </p>
+        </div>
+
+        <div class="resume-card reveal">
+          <div class="resume-icon">CV</div>
+
+          <div>
+            <span class="resume-label" data-i18n="resumeLabel">CURRÍCULO PROFISSIONAL</span>
+            <h3>Daniela Carvalho</h3>
+            <p data-i18n="resumeCardDescription">Análise de Dados · SQL · Python · Power BI</p>
+          </div>
+
+          <a class="button button-primary resume-button" href="mailto:dccarvalhodaniela@gmail.com?subject=Solicitação%20de%20currículo">
+            <span data-i18n="resumeButton">Solicitar currículo</span>
+            <span>↗</span>
+          </a>
+
+          <small data-i18n="resumeNote">
+            Envie uma mensagem para solicitar uma cópia do currículo.
+          </small>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact-section section-block" id="contato">
+      <div class="section-wrap contact-inner reveal">
+
+        <p class="eyebrow" data-i18n="contactEyebrow">06 / CONTATO</p>
+
+        <h2 data-i18n="contactTitle">
+          Vamos trocar<br>
+          <em>ideias?</em>
+        </h2>
+
+        <p data-i18n="contactText">
+          Para oportunidades profissionais, parcerias ou para conversar sobre projetos de dados, entre em contato.
+        </p>
+
+        <div class="contact-actions">
+          <a class="button button-light" href="https://linkedin.com/in/danielac-dos-santos/" target="_blank" rel="noopener noreferrer">
+            LinkedIn <span>↗</span>
+          </a>
+
+          <a class="button button-outline" href="https://github.com/danferas" target="_blank" rel="noopener noreferrer">
+            GitHub <span>↗</span>
+          </a>
+
+          <a class="button button-outline" href="mailto:dccarvalhodaniela@gmail.com">
+            E-mail <span>↗</span>
+          </a>
+        </div>
+
+        <p class="email-placeholder">
+          dccarvalhodaniela@gmail.com
+        </p>
+
+        <a class="request-cv-bottom" href="mailto:dccarvalhodaniela@gmail.com?subject=Solicitação%20de%20currículo" data-i18n="requestCvBottom">
+          Solicitar currículo ↗
+        </a>
+
+      </div>
+
+      <div class="contact-watermark" aria-hidden="true">DC.</div>
+    </section>
+
   </main>
-  <footer><a class="footer-name" href="#inicio">Daniela Carvalho <span>— Analista de Dados</span></a><p>© <span id="year"></span> • Portfólio</p><a href="#inicio" class="back-top">VOLTAR AO TOPO ↑</a></footer>
+
+  <footer>
+    <a class="brand" href="#inicio">D<span>.</span>C</a>
+
+    <p>© 2026 Daniela Carvalho</p>
+
+    <a href="mailto:dccarvalhodaniela@gmail.com">
+      dccarvalhodaniela@gmail.com
+    </a>
+
+    <a href="#inicio" data-i18n="backTop">
+      VOLTAR AO TOPO ↑
+    </a>
+  </footer>
+
   <script src="script.js"></script>
+
 </body>
 </html>
